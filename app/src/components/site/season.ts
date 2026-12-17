@@ -12,14 +12,13 @@ const START = { month: 12, day: 1 };
 const END = { month: 1, day: 7 };
 
 /**
- * Days the studio is closed over the holidays, as YYYY-MM-DD.
- * Official holidays 24–26 Dec and 1 Jan; 26 Dec 2026 is a Saturday, so the
- * day off moves to Monday 28 Dec. Update this list each year.
+ * Weekdays the studio is closed over the holidays, as YYYY-MM-DD (the
+ * studio's own schedule). Update this list and the note below each year.
  */
-export const HOLIDAY_CLOSED = ["2026-12-24", "2026-12-25", "2026-12-28", "2027-01-01"];
+export const HOLIDAY_CLOSED = ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"];
 
 /** One line for the footer and the contact block. */
-export const HOLIDAY_NOTE = "По празниците почиваме на 24, 25 и 28 декември и 1 януари.";
+export const HOLIDAY_NOTE = "По празниците почиваме на 24, 25 и 31 декември и 1 януари.";
 
 function sofiaParts(d: Date) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sofia", month: "numeric", day: "numeric" }).formatToParts(d);
