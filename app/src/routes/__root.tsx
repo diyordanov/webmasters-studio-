@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 // Lean global CSS (reset + page colours). The template's styles.css (Tailwind +
 // Quanta) is no longer loaded: the site never used it and it blocked rendering.
 import appCss from "../base.css?url";
+import { isXmas } from "../components/site/season";
 import { reportHiggsfieldError } from "../lib/higgsfield-error-reporting";
 // Page metadata (browser <title>/favicon + social og: tags) committed into the
 // repo by the marketplace meta API and read at BUILD time — no runtime fetch.
@@ -165,7 +166,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="bg" data-theme="default-dark" style={{ colorScheme: "dark" }}>
+    <html
+      lang="bg"
+      data-theme="default-dark"
+      // Festive styles in site.css hang off this flag (1 Dec – 7 Jan, decided on the server).
+      data-season={isXmas() ? "xmas" : undefined}
+      style={{ colorScheme: "dark" }}
+      suppressHydrationWarning
+    >
       {/* Marketplace apps are permanently dark: data-theme is pinned on <html>
           above. Do not add quanta's bootstrapScript/ThemeController, a theme
           toggle, or a light mode. */}

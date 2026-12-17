@@ -1,3 +1,5 @@
+import { HOLIDAY_HOURS_LD } from "./season";
+
 /** Production origin. Canonical and og:url always point here (the preview host is not indexed). */
 export const SITE_URL = "https://webmasters.bg";
 export const OG_IMAGE = `${SITE_URL}/assets/og/agentsiya.jpg`;
@@ -31,6 +33,8 @@ export const BUSINESS_LD = {
       closes: "18:30",
     },
   ],
+  // Holiday closures (dated, so they expire on their own).
+  specialOpeningHoursSpecification: HOLIDAY_HOURS_LD,
   // Google Business Profile (official share link) and social profiles: ties the site to the same entity.
   hasMap: "https://share.google/4RPn33PomfQR7hgXd",
   sameAs: ["https://www.facebook.com/webmastersstudio", "https://share.google/4RPn33PomfQR7hgXd"],

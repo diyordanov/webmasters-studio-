@@ -5,12 +5,14 @@ import { CONSULT_URL, NAV_LINKS, SiteFooter, SiteMotion, type NavHref } from "./
 import { CookieConsent } from "./consent";
 import { OG_IMAGE, SITE_URL, siteHead } from "./head";
 import { SiteHeader } from "./header";
+import { useSnowPause } from "./season";
 import { PACKAGES, PROJECT_CATS, PROJECTS, STATS, TEAM, TESTIMONIALS, VALUES, type ProjectCat } from "./pages-data";
 import { SplitHeading } from "./split";
 import { SiteLink } from "./link";
 
 /** Shared shell for every page: header, content, footer and the motion loop. */
 export function SitePage({ current, children }: { current: NavHref | null; children: ReactNode }) {
+  useSnowPause(current);
   return (
     <div className="wm">
       <SiteHeader current={current} />

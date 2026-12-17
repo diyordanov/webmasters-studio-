@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, CalendarDays, Mail, Phone } from "lucide-reac
 import { AwardBadge } from "./award";
 import { ConsentLink } from "./consent";
 import { SiteLink } from "./link";
+import { HOLIDAY_NOTE, isXmas } from "./season";
 
 
 /** Site pages, in menu order. */
@@ -68,11 +69,26 @@ export function OfferCta() {
   );
 }
 
+/** Holiday pill under the hero CTAs, shown only in the Christmas season. */
+function XmasOffer() {
+  return (
+    <div className="wm-xmas-row">
+      <SiteLink className="wm-xmas-offer" href="/kontakti/">
+        <span className="wm-xmas-offer__dot" aria-hidden="true" />
+        <span className="wm-mono">Празнично</span>
+        <span>Започнете 2027 с нов сайт</span>
+        <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
+      </SiteLink>
+    </div>
+  );
+}
+
 export function HeroActions() {
   return (
     <>
       <MagnetCta />
       <DrawLink href="/izrabotka-na-sayt-varna/">Изработка на сайт във Варна</DrawLink>
+      {isXmas() ? <XmasOffer /> : null}
       <AwardBadge />
     </>
   );
@@ -155,6 +171,7 @@ export function SiteFooter() {
             <p className="wm-foot__ink">Уеб Мастърс Студио ЕООД · ЕИК 207299525</p>
             <p className="wm-foot__ink">бул. „Цар Освободител“ 24, Варна</p>
             <p>Понеделник – петък, 9:30 – 18:30</p>
+            {isXmas() ? <p className="wm-xmas-note">{HOLIDAY_NOTE}</p> : null}
             <p>Проекти във Варна, София, Пловдив и цялата страна</p>
           </div>
         </div>

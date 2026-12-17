@@ -1284,3 +1284,126 @@
    the viewport; "auto" remembers their real height once rendered. Cuts the first
    render (style + layout of the whole long page) that delayed the first paint on phones. */
 .wm .wm-sec, .wm .wm-lp-sec, .wm .wm-work, .wm .wm-deckwrap, .wm .wm-foot { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* ── Christmas season ─────────────────────────────────────────────────────
+   Everything below applies only while <html data-season="xmas"> (1 Dec – 7 Jan,
+   set on the server, see season.ts). No images, no libraries: gradients drawn
+   once and moved with transform / opacity only (compositor), paused off screen
+   (data-snow="off", season.ts) and switched off under prefers-reduced-motion. */
+html[data-season="xmas"] {
+  --xm-snow: rgba(238, 241, 248, 0.78);
+  --xm-lime: rgba(180, 255, 0, 0.7);
+  --xm-red: #ff5a6e;
+  --xm-gold: #f3d98f;
+  /* Two tiles of falling "pixels": 240px near (white), 160px far (white + lime). */
+  --xm-near:
+    radial-gradient(circle at 12% 18%, var(--xm-snow) 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at 38% 62%, var(--xm-snow) 0 1.3px, transparent 2px),
+    radial-gradient(circle at 71% 9%, var(--xm-snow) 0 1.8px, transparent 2.5px),
+    radial-gradient(circle at 88% 47%, var(--xm-snow) 0 1.3px, transparent 2px),
+    radial-gradient(circle at 55% 34%, var(--xm-lime) 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 23% 83%, var(--xm-snow) 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 64% 76%, var(--xm-snow) 0 1.2px, transparent 1.9px);
+  --xm-far:
+    radial-gradient(circle at 7% 41%, var(--xm-snow) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 29% 12%, var(--xm-lime) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 47% 88%, var(--xm-snow) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 58% 57%, var(--xm-snow) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 81% 26%, var(--xm-lime) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 17% 66%, var(--xm-snow) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 92% 79%, var(--xm-snow) 0 1px, transparent 1.6px);
+}
+
+/* Snow: desktop film (two parallax layers), phone film and inner-page heroes (one layer, both tiles). */
+html[data-season="xmas"] .scroll-scrub__media::before,
+html[data-season="xmas"] .scroll-scrub__media::after,
+html[data-season="xmas"] .wm-mj__frame::after,
+html[data-season="xmas"] .wm-phero::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--xm-t)) 0 0;
+  pointer-events: none;
+  background-image: var(--xm-img);
+  background-size: var(--xm-size);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+  animation: wm-xm-fall var(--xm-d) linear infinite;
+}
+html[data-season="xmas"] .scroll-scrub__media::before { --xm-t: 240px; --xm-img: var(--xm-near); --xm-size: 240px 240px; --xm-d: 9s; z-index: 1; }
+html[data-season="xmas"] .scroll-scrub__media::after { --xm-t: 160px; --xm-img: var(--xm-far); --xm-size: 160px 160px; --xm-d: 9s; z-index: 1; opacity: 0.8; }
+html[data-season="xmas"] .wm-mj__frame::after,
+html[data-season="xmas"] .wm-phero::after { --xm-t: 480px; --xm-img: var(--xm-near), var(--xm-far); --xm-size: 240px 240px, 160px 160px; --xm-d: 18s; }
+html[data-season="xmas"] .wm-mj__frame::after { z-index: 1; }
+html[data-season="xmas"] .wm-phero::after { z-index: -1; opacity: 0.7; }
+html[data-season="xmas"] [data-snow="off"]::before,
+html[data-season="xmas"] [data-snow="off"]::after { animation-play-state: paused; }
+@keyframes wm-xm-fall { to { transform: translate3d(0, var(--xm-t), 0); } }
+
+/* Garland of lights hanging under the header: two sets that twinkle in turn. */
+html[data-season="xmas"] .wm-top::before,
+html[data-season="xmas"] .wm-top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  pointer-events: none;
+  background-size: 96px 16px;
+  background-repeat: repeat-x;
+  animation: wm-xm-twinkle 2.4s ease-in-out infinite alternate;
+}
+html[data-season="xmas"] .wm-top::before {
+  background-image:
+    radial-gradient(circle at 12px 5px, var(--acc) 0 2.2px, rgba(180, 255, 0, 0.32) 3px, transparent 6.5px),
+    radial-gradient(circle at 60px 5px, var(--xm-gold) 0 2.2px, rgba(243, 217, 143, 0.32) 3px, transparent 6.5px);
+}
+html[data-season="xmas"] .wm-top::after {
+  background-image:
+    radial-gradient(circle at 36px 9px, var(--xm-red) 0 2.2px, rgba(255, 90, 110, 0.32) 3px, transparent 6.5px),
+    radial-gradient(circle at 84px 9px, var(--xm-snow) 0 2px, rgba(238, 241, 248, 0.28) 3px, transparent 6.5px);
+  animation-delay: -1.2s;
+}
+html[data-season="xmas"] .wm-top.is-sheet::before,
+html[data-season="xmas"] .wm-top.is-sheet::after { display: none; }
+@keyframes wm-xm-twinkle { from { opacity: 1; } to { opacity: 0.3; } }
+
+/* Santa hat on the W; hides while the logo plays into the wordmark. */
+.wm-logo__hat { position: absolute; left: 63px; top: -5px; width: 24px; height: auto; transform: rotate(14deg); transform-origin: 30% 80%; pointer-events: none; transition: opacity 0.25s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); }
+.wm-logo__hat-cap { fill: var(--xm-red); }
+.wm-logo__hat-brim, .wm-logo__hat-pom { fill: #f4f6fb; }
+.wm-logo.is-playing .wm-logo__hat { opacity: 0; }
+
+/* Holiday pill under the hero CTAs. */
+.wm-xmas-row { flex-basis: 100%; margin-top: 14px; }
+.wm-xmas-offer { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 9px 16px 9px 14px; border: 1px solid rgba(255, 90, 110, 0.4); border-radius: 999px; background: linear-gradient(100deg, rgba(255, 90, 110, 0.16), rgba(255, 90, 110, 0.03) 70%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); font-size: 0.94rem; font-weight: 500; transition: border-color 0.4s, box-shadow 0.6s var(--ease); }
+.wm-xmas-offer:hover { border-color: rgba(255, 140, 152, 0.75); box-shadow: 0 0 28px rgba(255, 90, 110, 0.24); }
+.wm-xmas-offer .wm-mono { color: #ffb8c1; }
+.wm-xmas-offer svg { flex: none; transition: transform 0.4s var(--ease); }
+.wm-xmas-offer:hover svg { transform: translate(2px, -2px); }
+.wm-xmas-offer__dot { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--xm-red); }
+.wm-xmas-offer__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--xm-red); animation: wm-xm-ping 2s ease-out infinite; }
+@keyframes wm-xm-ping { from { transform: scale(1); opacity: 0.7; } to { transform: scale(2.8); opacity: 0; } }
+
+@media (max-width: 860px) {
+  /* Phone logo is a 44px square crop of the same icon. */
+  .wm-top .wm-logo__hat { left: 24px; top: -4px; width: 21px; }
+  .wm-xmas-offer { gap: 8px; padding: 8px 14px 8px 12px; font-size: 0.86rem; white-space: nowrap; }
+  .wm-xmas-offer .wm-mono { font-size: 0.7rem; }
+}
+@media (max-width: 360px) {
+  .wm-xmas-offer .wm-mono { display: none; }
+}
+
+/* Holiday hours line (footer, contact block). */
+.wm-xmas-note { display: block; color: #ffb8c1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-season="xmas"] .scroll-scrub__media::before,
+  html[data-season="xmas"] .scroll-scrub__media::after,
+  html[data-season="xmas"] .wm-mj__frame::after,
+  html[data-season="xmas"] .wm-phero::after { display: none; }
+  html[data-season="xmas"] .wm-top::before,
+  html[data-season="xmas"] .wm-top::after,
+  .wm-xmas-offer__dot::after { animation: none; }
+}

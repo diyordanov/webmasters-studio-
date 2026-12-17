@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import { createFramePlayer } from "./frame-player";
+import { isXmas } from "./season";
 
 /** Icon → wordmark transition, rendered as transparent WebP frames. */
 export const NAV_FRAMES = 61;
@@ -71,6 +72,13 @@ export function NavLogo() {
     <span className="wm-logo" ref={wrapRef} aria-hidden="true">
       <img className="wm-logo__icon" src="/assets/brand/nav/f-001.webp" alt="" width={240} height={96} />
       <canvas ref={canvasRef} className="wm-logo__canvas" />
+      {isXmas() ? (
+        <svg className="wm-logo__hat" viewBox="0 0 32 26" width="32" height="26">
+          <path className="wm-logo__hat-cap" d="M5 20 C 8 9, 15 3, 24 5 C 27 6, 29 9, 29 13 C 25 10, 21 11, 19 20 Z" />
+          <rect className="wm-logo__hat-brim" x="2" y="18" width="20" height="6" rx="3" />
+          <circle className="wm-logo__hat-pom" cx="29" cy="14.5" r="3" />
+        </svg>
+      ) : null}
     </span>
   );
 }

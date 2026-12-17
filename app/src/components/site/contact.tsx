@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { submitLead } from "@/lib/api/contact.functions";
 
 import { CONTACTS } from "./chrome";
+import { HOLIDAY_NOTE, isXmas } from "./season";
 import { SplitHeading } from "./split";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
@@ -109,6 +110,7 @@ export function ContactSection({ title = "Разкажете ни за прое�
             <li>
               <span className="wm-mono">Работно време</span>
               <span>Понеделник – петък, 9:30 – 18:30</span>
+              {isXmas() ? <span className="wm-xmas-note">{HOLIDAY_NOTE}</span> : null}
             </li>
           </ul>
         </div>
